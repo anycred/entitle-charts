@@ -59,13 +59,19 @@ tolerations: []           # https://kubernetes.io/docs/concepts/scheduling-evict
 
 # -- kmsType: Key Management Service used to store internal Entitle secrets.
 # Valid values: kubernetes_secret_manager, aws_secret_manager, gcp_secret_manager,
-#               azure_secret_manager, hashicorp_vault
+#               azure_secret_manager, hashicorp_vault, password_safe
 kmsType: "kubernetes_secret_manager"
 
 # -- externalKmsParams: Additional parameters for external KMS providers.
 externalKmsParams:
   hashicorp:
     connectionString: ""  # Vault connection string, e.g. "https://<token>@1.2.3.4:8200"
+  passwordSafe:
+    url: ""           # Password Safe URL, e.g. "https://passwordsafe.example.com"
+    clientId: ""      # Client ID of the Password Safe application user
+    clientSecret: ""  # Client secret of the Password Safe application user
+    assetName: ""     # Name of the asset (managed system) that holds the agent's secrets
+    verify: true      # Verify the Password Safe server certificate; a private CA is trusted through customCa
 
 # -- global: Metadata labels applied to all resources.
 global:
