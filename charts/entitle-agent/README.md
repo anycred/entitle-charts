@@ -194,8 +194,9 @@ Verify a chart package. The signature bundle is attached to the chart's
 
 ```shell
 VERSION=<chart-version>
-gh release download "entitle-agent-${VERSION}" -R anycred/entitle-charts \
-  -p "entitle-agent-${VERSION}.tgz" -p "entitle-agent-${VERSION}.tgz.sigstore.json"
+BASE="https://github.com/anycred/entitle-charts/releases/download/entitle-agent-${VERSION}"
+curl -fsSLO "${BASE}/entitle-agent-${VERSION}.tgz"
+curl -fsSLO "${BASE}/entitle-agent-${VERSION}.tgz.sigstore.json"
 cosign verify-blob --key cosign.pub \
   --bundle "entitle-agent-${VERSION}.tgz.sigstore.json" "entitle-agent-${VERSION}.tgz"
 ```
