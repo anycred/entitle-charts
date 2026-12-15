@@ -67,7 +67,7 @@ externalKmsParams:
   hashicorp:
     connectionString: ""  # Vault connection string, e.g. "https://<token>@1.2.3.4:8200"
   passwordSafe:
-    url: ""           # Password Safe URL, e.g. "https://passwordsafe.example.com"
+    url: ""           # Password Safe API URL, e.g. "https://passwordsafe.example.com/BeyondTrust/api/public/v3"
     clientId: ""      # Client ID of the Password Safe application user
     clientSecret: ""  # Client secret of the Password Safe application user
     assetName: ""     # Name of the asset (managed system) that holds the agent's secrets
