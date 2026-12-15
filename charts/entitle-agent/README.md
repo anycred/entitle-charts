@@ -174,6 +174,34 @@ helm repo add datadog https://helm.datadoghq.com
 helm repo add entitle https://anycred.github.io/entitle-charts/
 ```
 
+### Verifying signatures (optional)
+
+The agent image and the chart package are signed with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
+(v3 or later) using an ECDSA P-256 key. Releases published before signing was introduced carry no signature. Fetch the public key:
+
+```shell
+curl -fsSLO https://raw.githubusercontent.com/anycred/entitle-charts/master/cosign.pub
+```
+
+Verify the agent image you are about to deploy:
+
+```shell
+cosign verify --key cosign.pub ghcr.io/anycred/entitle-agent:<agent-version>
+```
+
+Verify a chart package. The signature bundle is attached to the chart's
+[GitHub release](https://github.com/anycred/entitle-charts/releases):
+
+```shell
+VERSION=<chart-version>
+gh release download "entitle-agent-${VERSION}" -R anycred/entitle-charts \
+  -p "entitle-agent-${VERSION}.tgz" -p "entitle-agent-${VERSION}.tgz.sigstore.json"
+cosign verify-blob --key cosign.pub \
+  --bundle "entitle-agent-${VERSION}.tgz.sigstore.json" "entitle-agent-${VERSION}.tgz"
+```
+
+Both commands also check that the signature is recorded in the public Sigstore transparency log.
+
 <details>
 <summary> Kubernetes Secret Manager Installation (Default) </summary>
 
