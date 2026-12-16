@@ -21,6 +21,7 @@ jobs:
 
     permissions:
       contents: write
+      id-token: write  # OIDC to assume the infra-mgmt role that may sign with the release KMS key
 
     steps:
       - name: Checkout
@@ -72,3 +73,36 @@ jobs:
           charts_dir: charts
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
+      # DOPS-1337: chart-releaser's own signing needs a PGP key (.prov), so the
+      # packaged chart is signed with cosign instead, using the same KMS key as
+      # the agent image. Customers verify with cosign.pub at the repo root.
+      - name: Configure AWS credentials for signing
+        if: hashFiles('.cr-release-packages/*.tgz') != ''
+        uses: aws-actions/configure-aws-credentials@e7f100cf4c008499ea8adda475de1042d6975c7b # v6.2.0
+        with:
+          role-to-assume: arn:aws:iam::949367020147:role/entitle-github-actions-release-signing
+          aws-region: eu-west-1
+
+      - name: Install cosign
+        if: hashFiles('.cr-release-packages/*.tgz') != ''
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v3.1.6
+
+      # chart-releaser leaves only the charts it released in this run in
+      # .cr-release-packages, and names each GitHub release after the package.
+      - name: Sign released charts
+        if: hashFiles('.cr-release-packages/*.tgz') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for pkg in .cr-release-packages/*.tgz; do
+            release="$(basename "$pkg" .tgz)"
+            cosign sign-blob --yes \
+              --key awskms:///arn:aws:kms:eu-west-1:949367020147:alias/entitle-release-signing \
+              --bundle "${pkg}.sigstore.json" \
+              "$pkg"
+            gh release upload "$release" "${pkg}.sigstore.json" --clobber
+            echo "::notice::Signed ${release}"
+          done
