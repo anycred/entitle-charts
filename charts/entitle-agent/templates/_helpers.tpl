@@ -827,8 +827,6 @@ healthcheck init container so validators run with identical configuration.
 {{- end }}
 - name: PASSWORD_SAFE_KMS_ASSET_NAME
   value: {{ required "externalKmsParams.passwordSafe.assetName is required when kmsType is password_safe" .Values.externalKmsParams.passwordSafe.assetName | quote }}
-- name: ENTITLE_PASSWORD_SAFE_KMS_VERIFY
-  value: {{ .Values.externalKmsParams.passwordSafe.verify | quote }}
 {{- end }}
 - name: ENTITLE_KMS_TYPE
   value: {{ .Values.kmsType }}

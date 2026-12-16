@@ -88,10 +88,6 @@
             "assetName": {
               "type": ["string", "null"],
               "default": null
-            },
-            "verify": {
-              "type": "boolean",
-              "default": true
             }
           }
         }
