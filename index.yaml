@@ -3,6 +3,22 @@ entries:
   entitle-agent:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-21T08:54:49.695703092Z"
+    dependencies:
+    - condition: datadog.enabled
+      name: datadog
+      repository: https://helm.datadoghq.com
+      version: 2.30.16
+    description: An Entitle agent Helm chart for Kubernetes
+    digest: d9cdf0dcbb476e36f80ff4fad0bf65aae7b67ff907ab692b81a59f82ae8a92be
+    icon: https://app.entitle.io/favicon.ico
+    name: entitle-agent
+    type: application
+    urls:
+    - https://github.com/anycred/entitle-charts/releases/download/entitle-agent-2.14.2/entitle-agent-2.14.2.tgz
+    version: 2.14.2
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-11-24T09:15:43.713456704Z"
     dependencies:
     - condition: datadog.enabled
@@ -745,4 +761,4 @@ entries:
     urls:
     - https://github.com/anycred/entitle-charts/releases/download/entitle-agent-0.1.2/entitle-agent-0.1.2.tgz
     version: 0.1.2
-generated: "2026-11-24T09:15:43.713612275Z"
+generated: "2026-12-21T08:54:49.695949548Z"
