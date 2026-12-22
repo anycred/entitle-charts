@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "keyVaultName": { "value": "entitle-agent-kv-0000" },
+    "appName": { "value": "entitle-agent" },
+    "identityName": { "value": "entitle-agent-id" },
+    "environmentName": { "value": "entitle-agent-env" },
+    "existingEnvironmentId": { "value": "" },
+    "createKeyVault": { "value": true },
+    "assignKeyVaultRole": { "value": true },
+    "imageTag": { "value": "latest" },
+    "enableDatadog": { "value": true }
+  }
+}
