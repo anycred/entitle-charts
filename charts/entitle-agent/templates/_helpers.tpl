@@ -817,6 +817,17 @@ healthcheck init container so validators run with identical configuration.
       name: {{ include "entitle-agent.fullname" . }}-hashicorp-vault-secret
       key: HASHICORP_VAULT_CONNECTION_STRING
 {{- end }}
+{{- if eq .Values.kmsType "password_safe" }}
+{{- range list "PASSWORD_SAFE_KMS_URL" "PASSWORD_SAFE_KMS_CLIENT_ID" "PASSWORD_SAFE_KMS_CLIENT_SECRET" }}
+- name: {{ . }}
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "entitle-agent.fullname" $ }}-password-safe-secret
+      key: {{ . }}
+{{- end }}
+- name: PASSWORD_SAFE_KMS_ASSET_NAME
+  value: {{ required "externalKmsParams.passwordSafe.assetName is required when kmsType is password_safe" .Values.externalKmsParams.passwordSafe.assetName | quote }}
+{{- end }}
 - name: ENTITLE_KMS_TYPE
   value: {{ .Values.kmsType }}
 {{- if .Values.agent.kafka.bootstrapServers }}
